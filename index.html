@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CryptoLab - Modern Cryptography Tools</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+        
+        * {
+            font-family: 'Inter', sans-serif;
+        }
+        
+        .gradient-bg {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+        
+        .glass-effect {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        .card-hover {
+            transition: all 0.3s ease;
+        }
+        
+        .card-hover:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+        }
+        
+        .animate-fade-in {
+            animation: fadeIn 0.6s ease-in;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .tool-active {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <!-- Header -->
+    <header class="gradient-bg text-white shadow-lg">
+        <nav class="container mx-auto px-6 py-4">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center space-x-3">
+                    <svg class="w-10 h-10" fill="currentColor" viewBox="0 0 24 24">
+                        <path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm0 10.99h7c-.53 4.12-3.28 7.79-7 8.94V12H5V6.3l7-3.11v8.8z"/>
+                    </svg>
+                    <h1 class="text-3xl font-bold">CryptoLab</h1>
+                </div>
+                <div class="hidden md:flex space-x-6">
+                    <a href="#" class="hover:text-purple-200 transition">Home</a>
+                    <a href="#tools" class="hover:text-purple-200 transition">Tools</a>
+                    <a href="#about" class="hover:text-purple-200 transition">About</a>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="gradient-bg text-white py-20">
+        <div class="container mx-auto px-6 text-center">
+            <h2 class="text-5xl font-bold mb-4 animate-fade-in">Secure Communication Tools</h2>
+            <p class="text-xl mb-8 text-purple-100 animate-fade-in">Explore classical cryptography techniques with modern design</p>
+            <div class="flex justify-center space-x-4">
+                <button onclick="scrollToTools()" class="bg-white text-purple-700 px-8 py-3 rounded-full font-semibold hover:bg-purple-100 transition transform hover:scale-105">
+                    Get Started
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Tools Section -->
+    <section id="tools" class="py-16 bg-gray-50">
+        <div class="container mx-auto px-6">
+            <h2 class="text-4xl font-bold text-center mb-12 text-gray-800">Cryptography Tools</h2>
+            
+            <!-- Tool Selection Cards -->
+            <div class="grid md:grid-cols-3 gap-8 mb-12">
+                <div class="bg-white rounded-2xl shadow-lg p-8 card-hover cursor-pointer" onclick="showTool('substitution')">
+                    <div class="text-purple-600 mb-4">
+                        <svg class="w-16 h-16 mx-auto" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M12.5 8c-2.65 0-5.05.99-6.9 2.6L2 7v9h9l-3.62-3.62c1.39-1.16 3.16-1.88 5.12-1.88 3.54 0 6.55 2.31 7.6 5.5l2.37-.78C21.08 11.03 17.15 8 12.5 8z"/>
+                        </svg>
+                    </div>
+                    <h3 class="text-2xl font-bold text-center mb-3">Substitution Cipher</h3>
+                    <p class="text-gray-600 text-center">Replace each letter with another letter from the alphabet</p>
+                </div>
+
+                <div class="bg-white rounded-2xl shadow-lg p-8 card-hover cursor-pointer" onclick="showTool('polyalphabetic')">
+                    <div class="text-purple-600 mb-4">
+                        <svg class="w-16 h-16 mx-auto" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm-5 14H4v-4h11v4zm0-5H4V9h11v4zm5 5h-4V9h4v9z"/>
+                        </svg>
+                    </div>
+                    <h3 class="text-2xl font-bold text-center mb-3">Polyalphabetic Caesar</h3>
+                    <p class="text-gray-600 text-center">Advanced cipher using multiple Caesar shifts</p>
+                </div>
+
+                <div class="bg-white rounded-2xl shadow-lg p-8 card-hover cursor-pointer" onclick="showTool('program')">
+                    <div class="text-purple-600 mb-4">
+                        <svg class="w-16 h-16 mx-auto" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M9.4 16.6L4.8 12l4.6-4.6L8 6l-6 6 6 6 1.4-1.4zm5.2 0l4.6-4.6-4.6-4.6L16 6l6 6-6 6-1.4-1.4z"/>
+                        </svg>
+                    </div>
+                    <h3 class="text-2xl font-bold text-center mb-3">C++ Program</h3>
+                    <p class="text-gray-600 text-center">Implementation code for cryptographic algorithms</p>
+                </div>
+            </div>
+
+            <!-- Tool Content Area -->
+            <div id="toolContent" class="bg-white rounded-2xl shadow-xl p-8 animate-fade-in">
+                <!-- Substitution Cipher Tool -->
+                <div id="substitution-tool" class="tool-content hidden">
+                    <h3 class="text-3xl font-bold mb-6 text-gray-800">Substitution Cipher</h3>
+                    <div class="grid md:grid-cols-2 gap-6">
+                        <div>
+                            <label class="block text-sm font-semibold text-gray-700 mb-2">Plaintext</label>
+                            <textarea id="sub-input" rows="6" class="w-full px-4 py-3 border-2 border-purple-200 rounded-lg focus:outline-none focus:border-purple-500 transition" placeholder="Enter text to encrypt..."></textarea>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-semibold text-gray-700 mb-2">Ciphertext</label>
+                            <textarea id="sub-output" rows="6" class="w-full px-4 py-3 border-2 border-purple-200 rounded-lg bg-gray-50" readonly placeholder="Encrypted text will appear here..."></textarea>
+                        </div>
+                    </div>
+                    <div class="mt-6">
+                        <label class="block text-sm font-semibold text-gray-700 mb-2">Substitution Key (26 letters)</label>
+                        <input type="text" id="sub-key" value="QWERTYUIOPASDFGHJKLZXCVBNM" maxlength="26" class="w-full px-4 py-3 border-2 border-purple-200 rounded-lg focus:outline-none focus:border-purple-500 transition" placeholder="Enter 26-letter substitution key">
+                        <p class="text-sm text-gray-500 mt-2">Default maps: A→Q, B→W, C→E, etc.</p>
+                    </div>
+                    <div class="flex space-x-4 mt-6">
+                        <button onclick="substitutionEncrypt()" class="flex-1 bg-gradient-to-r from-purple-600 to-purple-700 text-white px-6 py-3 rounded-lg font-semibold hover:from-purple-700 hover:to-purple-800 transition transform hover:scale-105">
+                            Encrypt
+                        </button>
+                        <button onclick="substitutionDecrypt()" class="flex-1 bg-gradient-to-r from-indigo-600 to-indigo-700 text-white px-6 py-3 rounded-lg font-semibold hover:from-indigo-700 hover:to-indigo-800 transition transform hover:scale-105">
+                            Decrypt
+                        </button>
+                        <button onclick="clearSubstitution()" class="bg-gray-300 text-gray-700 px-6 py-3 rounded-lg font-semibold hover:bg-gray-400 transition">
+                            Clear
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Polyalphabetic Caesar Tool -->
+                <div id="polyalphabetic-tool" class="tool-content hidden">
+                    <h3 class="text-3xl font-bold mb-6 text-gray-800">Polyalphabetic Caesar Cipher</h3>
+                    <div class="grid md:grid-cols-2 gap-6">
+                        <div>
+                            <label class="block text-sm font-semibold text-gray-700 mb-2">Plaintext</label>
+                            <textarea id="poly-input" rows="6" class="w-full px-4 py-3 border-2 border-purple-200 rounded-lg focus:outline-none focus:border-purple-500 transition" placeholder="Enter text to encrypt..."></textarea>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-semibold text-gray-700 mb-2">Ciphertext</label>
+                            <textarea id="poly-output" rows="6" class="w-full px-4 py-3 border-2 border-purple-200 rounded-lg bg-gray-50" readonly placeholder="Encrypted text will appear here..."></textarea>
+                        </div>
+                    </div>
+                    <div class="mt-6">
+                        <label class="block text-sm font-semibold text-gray-700 mb-2">Keyword</label>
+                        <input type="text" id="poly-key" value="KEY" class="w-full px-4 py-3 border-2 border-purple-200 rounded-lg focus:outline-none focus:border-purple-500 transition" placeholder="Enter keyword (e.g., KEY)">
+                        <p class="text-sm text-gray-500 mt-2">Each letter shifts by its position in alphabet (K=10, E=4, Y=24)</p>
+                    </div>
+                    <div class="flex space-x-4 mt-6">
+                        <button onclick="polyalphabeticEncrypt()" class="flex-1 bg-gradient-to-r from-purple-600 to-purple-700 text-white px-6 py-3 rounded-lg font-semibold hover:from-purple-700 hover:to-purple-800 transition transform hover:scale-105">
+                            Encrypt
+                        </button>
+                        <button onclick="polyalphabeticDecrypt()" class="flex-1 bg-gradient-to-r from-indigo-600 to-indigo-700 text-white px-6 py-3 rounded-lg font-semibold hover:from-indigo-700 hover:to-indigo-800 transition transform hover:scale-105">
+                            Decrypt
+                        </button>
+                        <button onclick="clearPolyalphabetic()" class="bg-gray-300 text-gray-700 px-6 py-3 rounded-lg font-semibold hover:bg-gray-400 transition">
+                            Clear
+                        </button>
+                    </div>
+                </div>
+
+                <!-- C++ Program Tool -->
+                <div id="program-tool" class="tool-content hidden">
+                    <h3 class="text-3xl font-bold mb-6 text-gray-800">C++ Implementation</h3>
+                    <div class="mb-6">
+                        <div class="flex space-x-4 mb-4">
+                            <button onclick="showCode('substitution-cpp')" class="px-6 py-2 bg-purple-100 text-purple-700 rounded-lg font-semibold hover:bg-purple-200 transition">
+                                Substitution Cipher
+                            </button>
+                            <button onclick="showCode('polyalphabetic-cpp')" class="px-6 py-2 bg-purple-100 text-purple-700 rounded-lg font-semibold hover:bg-purple-200 transition">
+                                Polyalphabetic Cipher
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div id="substitution-cpp" class="code-section">
+                        <pre class="bg-gray-900 text-green-400 p-6 rounded-lg overflow-x-auto"><code>#include &lt;iostream&gt;
+#include &lt;string&gt;
+#include &lt;cctype&gt;
+using namespace std;
+
+class SubstitutionCipher {
+private:
+    string key;
+    
+public:
+    SubstitutionCipher(string k) : key(k) {}
+    
+    string encrypt(string plaintext) {
+        string ciphertext = "";
+        for (char c : plaintext) {
+            if (isalpha(c)) {
+                if (isupper(c)) {
+                    ciphertext += key[c - 'A'];
+                } else {
+                    ciphertext += tolower(key[c - 'a']);
+                }
+            } else {
+                ciphertext += c;
+            }
+        }
+        return ciphertext;
+    }
+    
+    string decrypt(string ciphertext) {
+        string plaintext = "";
+        for (char c : ciphertext) {
+            if (isalpha(c)) {
+                bool isUpper = isupper(c);
+                c = toupper(c);
+                for (int i = 0; i < 26; i++) {
+                    if (key[i] == c) {
+                        plaintext += isUpper ? ('A' + i) : ('a' + i);
+                        break;
+                    }
+                }
+            } else {
+                plaintext += c;
+            }
+        }
+        return plaintext;
+    }
+};
+
+int main() {
+    string key = "QWERTYUIOPASDFGHJKLZXCVBNM";
+    SubstitutionCipher cipher(key);
+    
+    string message = "HELLO WORLD";
+    string encrypted = cipher.encrypt(message);
+    string decrypted = cipher.decrypt(encrypted);
+    
+    cout << "Original: " << message << endl;
+    cout << "Encrypted: " << encrypted << endl;
+    cout << "Decrypted: " << decrypted << endl;
+    
+    return 0;
+}</code></pre>
+                    </div>
+                    
+                    <div id="polyalphabetic-cpp" class="code-section hidden">
+                        <pre class="bg-gray-900 text-green-400 p-6 rounded-lg overflow-x-auto"><code>#include &lt;iostream&gt;
+#include &lt;string&gt;
+#include &lt;cctype&gt;
+using namespace std;
+
+class PolyalphabeticCipher {
+private:
+    string keyword;
+    
+    int getShift(char c) {
+        return toupper(c) - 'A';
+    }
+    
+public:
+    PolyalphabeticCipher(string key) : keyword(key) {}
+    
+    string encrypt(string plaintext) {
+        string ciphertext = "";
+        int keyIndex = 0;
+        
+        for (char c : plaintext) {
+            if (isalpha(c)) {
+                bool isUpper = isupper(c);
+                c = toupper(c);
+                
+                int shift = getShift(keyword[keyIndex % keyword.length()]);
+                char encrypted = ((c - 'A' + shift) % 26) + 'A';
+                
+                ciphertext += isUpper ? encrypted : tolower(encrypted);
+                keyIndex++;
+            } else {
+                ciphertext += c;
+            }
+        }
+        return ciphertext;
+    }
+    
+    string decrypt(string ciphertext) {
+        string plaintext = "";
+        int keyIndex = 0;
+        
+        for (char c : ciphertext) {
+            if (isalpha(c)) {
+                bool isUpper = isupper(c);
+                c = toupper(c);
+                
+                int shift = getShift(keyword[keyIndex % keyword.length()]);
+                char decrypted = ((c - 'A' - shift + 26) % 26) + 'A';
+                
+                plaintext += isUpper ? decrypted : tolower(decrypted);
+                keyIndex++;
+            } else {
+                plaintext += c;
+            }
+        }
+        return plaintext;
+    }
+};
+
+int main() {
+    string keyword = "KEY";
+    PolyalphabeticCipher cipher(keyword);
+    
+    string message = "HELLO WORLD";
+    string encrypted = cipher.encrypt(message);
+    string decrypted = cipher.decrypt(encrypted);
+    
+    cout << "Original: " << message << endl;
+    cout << "Encrypted: " << encrypted << endl;
+    cout << "Decrypted: " << decrypted << endl;
+    
+    return 0;
+}</code></pre>
+                    </div>
+                    
+                    <button onclick="copyCode()" class="mt-4 bg-purple-600 text-white px-6 py-3 rounded-lg font-semibold hover:bg-purple-700 transition">
+                        Copy Code
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-16 bg-white">
+        <div class="container mx-auto px-6">
+            <h2 class="text-4xl font-bold text-center mb-12 text-gray-800">About CryptoLab</h2>
+            <div class="max-w-3xl mx-auto text-center">
+                <p class="text-lg text-gray-600 mb-6">
+                    CryptoLab is an educational platform designed to help students and enthusiasts understand classical cryptography techniques. Our interactive tools make learning encryption fun and accessible.
+                </p>
+                <div class="grid md:grid-cols-3 gap-8 mt-12">
+                    <div class="text-center">
+                        <div class="text-4xl font-bold text-purple-600 mb-2">3</div>
+                        <div class="text-gray-600">Cipher Tools</div>
+                    </div>
+                    <div class="text-center">
+                        <div class="text-4xl font-bold text-purple-600 mb-2">100%</div>
+                        <div class="text-gray-600">Interactive</div>
+                    </div>
+                    <div class="text-center">
+                        <div class="text-4xl font-bold text-purple-600 mb-2">∞</div>
+                        <div class="text-gray-600">Learning</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="gradient-bg text-white py-8">
+        <div class="container mx-auto px-6 text-center">
+            <p class="mb-2">Created by: Ybamit, Renz Matthew R. Raga, John Ivessan M. Lupang, Brylle</p>
+            <p class="text-purple-200">© 2024 CryptoLab. Educational purposes only.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Show specific tool
+        function showTool(toolName) {
+            // Hide all tools
+            document.querySelectorAll('.tool-content').forEach(tool => {
+                tool.classList.add('hidden');
+            });
+            
+            // Show selected tool
+            document.getElementById(toolName + '-tool').classList.remove('hidden');
+            
+            // Scroll to tool content
+            document.getElementById('toolContent').scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+
+        // Scroll to tools section
+        function scrollToTools() {
+            document.getElementById('tools').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // Substitution Cipher Functions
+        function substitutionEncrypt() {
+            const input = document.getElementById('sub-input').value;
+            const key = document.getElementById('sub-key').value.toUpperCase();
+            
+            if (key.length !== 26) {
+                alert('Key must be exactly 26 letters!');
+                return;
+            }
+            
+            let output = '';
+            for (let char of input) {
+                if (char.match(/[a-z]/i)) {
+                    const isUpper = char === char.toUpperCase();
+                    const index = char.toUpperCase().charCodeAt(0) - 65;
+                    output += isUpper ? key[index] : key[index].toLowerCase();
+                } else {
+                    output += char;
+                }
+            }
+            
+            document.getElementById('sub-output').value = output;
+        }
+
+        function substitutionDecrypt() {
+            const input = document.getElementById('sub-input').value;
+            const key = document.getElementById('sub-key').value.toUpperCase();
+            
+            if (key.length !== 26) {
+                alert('Key must be exactly 26 letters!');
+                return;
+            }
+            
+            let output = '';
+            for (let char of input) {
+                if (char.match(/[a-z]/i)) {
+                    const isUpper = char === char.toUpperCase();
+                    const index = key.indexOf(char.toUpperCase());
+                    if (index !== -1) {
+                        output += isUpper ? String.fromCharCode(65 + index) : String.fromCharCode(97 + index);
+                    }
+                } else {
+                    output += char;
+                }
+            }
+            
+            document.getElementById('sub-output').value = output;
+        }
+
+        function clearSubstitution() {
+            document.getElementById('sub-input').value = '';
+            document.getElementById('sub-output').value = '';
+        }
+
+        // Polyalphabetic Caesar Functions
+        function polyalphabeticEncrypt() {
+            const input = document.getElementById('poly-input').value;
+            const keyword = document.getElementById('poly-key').value.toUpperCase();
+            
+            if (!keyword) {
+                alert('Please enter a keyword!');
+                return;
+            }
+            
+            let output = '';
+            let keyIndex = 0;
+            
+            for (let char of input) {
+                if (char.match(/[a-z]/i)) {
+                    const isUpper = char === char.toUpperCase();
+                    const shift = keyword[keyIndex % keyword.length].charCodeAt(0) - 65;
+                    const charCode = char.toUpperCase().charCodeAt(0);
+                    const encrypted = ((charCode - 65 + shift) % 26) + 65;
+                    output += isUpper ? String.fromCharCode(encrypted) : String.fromCharCode(encrypted).toLowerCase();
+                    keyIndex++;
+                } else {
+                    output += char;
+                }
+            }
+            
+            document.getElementById('poly-output').value = output;
+        }
+
+        function polyalphabeticDecrypt() {
+            const input = document.getElementById('poly-input').value;
+            const keyword = document.getElementById('poly-key').value.toUpperCase();
+            
+            if (!keyword) {
+                alert('Please enter a keyword!');
+                return;
+            }
+            
+            let output = '';
+            let keyIndex = 0;
+            
+            for (let char of input) {
+                if (char.match(/[a-z]/i)) {
+                    const isUpper = char === char.toUpperCase();
+                    const shift = keyword[keyIndex % keyword.length].charCodeAt(0) - 65;
+                    const charCode = char.toUpperCase().charCodeAt(0);
+                    const decrypted = ((charCode - 65 - shift + 26) % 26) + 65;
+                    output += isUpper ? String.fromCharCode(decrypted) : String.fromCharCode(decrypted).toLowerCase();
+                    keyIndex++;
+                } else {
+                    output += char;
+                }
+            }
+            
+            document.getElementById('poly-output').value = output;
+        }
+
+        function clearPolyalphabetic() {
+            document.getElementById('poly-input').value = '';
+            document.getElementById('poly-output').value = '';
+        }
+
+        // Code Display Functions
+        function showCode(codeId) {
+            document.querySelectorAll('.code-section').forEach(section => {
+                section.classList.add('hidden');
+            });
+            document.getElementById(codeId).classList.remove('hidden');
+        }
+
+        function copyCode() {
+            const codeElement = document.querySelector('.code-section:not(.hidden) code');
+            const text = codeElement.textContent;
+            navigator.clipboard.writeText(text).then(() => {
+                alert('Code copied to clipboard!');
+            });
+        }
+
+        // Initialize - show first tool by default
+        document.addEventListener('DOMContentLoaded', function() {
+            showTool('substitution');
+        });
+    </script>
+</body>
+</html>
